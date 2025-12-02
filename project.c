@@ -103,6 +103,7 @@ int main() {
         printf("6. Them moi phieu muon.\n");
         printf("7. Tra sach.\n");
         printf("8. Hien thi danh sach phieu muon.\n");
+        printf("9. Thoat chuong trinh.\n");
         printf("---------------------------------------------------\n");
 
         char input[100];
@@ -128,8 +129,8 @@ int main() {
             }
 
             choice = atoi(input);
-            if (choice < 1 || choice > 8) {
-                printf("Lua chon phai tu 1 den 8. Nhap lai!\n");
+            if (choice < 1 || choice > 9) {
+                printf("Lua chon phai tu 1 den 9. Nhap lai!\n");
                 continue;
             }
 
@@ -161,6 +162,10 @@ int main() {
             case 8:
                 displayBorrowsPaginated(borrows, borrowCount, books, count);
                 break;
+            case 9:
+            printf("Thoat chuong trinh. Tam biet!\n");
+            exit(0);
+            break;
         }
     }
 
@@ -452,42 +457,51 @@ int main() {
 								}
 							}
 							// chuc nang 5: tim kiem sach	
-            void searchBooks(struct Book books[], int count) {
-            	if (count == 0) {
-            		printf("Danh sach sach trong!\n");
-            		return;
-            		}
-            		char keyword[50];
-            		printf("Nhap ten sach can tim: ");
-            		fgets(keyword, sizeof(keyword), stdin);
-            		keyword[strcspn(keyword, "\n")] = 0;
-            		char keyLower[50];
-            		strcpy(keyLower, keyword);
-            		for (int k = 0; keyLower[k]; k++) {
-            			keyLower[k] = tolower(keyLower[k]);
-                }
-                int found = 0;
-                printf("\n====KET QUA TIM KIEM====\n");
-                for (int i = 0;i < count; i++) {
-                	char titleLower[50];
-                	strcpy(titleLower , books[i].title);
-                	for (int j = 0; titleLower[j]; j++) {
-                		titleLower[j] = tolower(titleLower[j]);
-                		}
-                	if(strstr(titleLower, keyLower) != NULL) {
-                		found = 1;
-                		printf("ID: %d | Ten: %s | Tac gia: %s | Nam XB: %d | SL: %d\n",
-                		    books[i].bookId,
-                		    books[i].title,
-                		    books[i].author,
-                		    books[i].publishYear,
-                		    books[i].quantity);
-                		    }
-                		} 
-                		if (!found) {
-                			printf("Khong tim thay sach nao phu hop!\n");
-                			}
-                		}
+                    void searchBooks(struct Book books[], int count) {
+            if (count == 0) {
+        printf("Danh sach sach trong!\n");
+        return;
+    }
+
+    char keyword[50];
+    printf("Nhap ten sach can tim: ");
+    fgets(keyword, sizeof(keyword), stdin);
+    keyword[strcspn(keyword, "\n")] = 0;
+
+    char keyLower[50];
+    strcpy(keyLower, keyword);
+    for (int k = 0; keyLower[k]; k++) {
+        keyLower[k] = tolower(keyLower[k]);
+    }
+
+    int found = 0;
+
+    printf("\n==== KET QUA TIM KIEM ====\n");
+    printf("%-5s %-25s %-20s %-10s %-5s\n", "ID", "Ten sach", "Tac gia", "Nam XB", "SL");
+    printf("---------------------------------------------------------------------\n");
+
+    for (int i = 0; i < count; i++) {
+        char titleLower[50];
+        strcpy(titleLower, books[i].title);
+        for (int j = 0; titleLower[j]; j++)
+            titleLower[j] = tolower(titleLower[j]);
+
+        if (strstr(titleLower, keyLower) != NULL) {
+            found = 1;
+            printf("%-5d %-25s %-20s %-10d %-5d\n",
+                   books[i].bookId,
+                   books[i].title,
+                   books[i].author,
+                   books[i].publishYear,
+                   books[i].quantity);
+        }
+    }
+
+    if (!found) {
+        printf("Khong tim thay sach nao phu hop!\n");
+    }
+}
+
                 		// chuc nang 6: them moi phieu muon
 		void addBorrow(struct Borrow borrows[], int *borrowCount, int *nextBorrowId,
                struct Book books[], int bookCount)
