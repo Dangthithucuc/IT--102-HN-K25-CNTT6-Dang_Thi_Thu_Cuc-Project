@@ -166,6 +166,9 @@ int main() {
             printf("Thoat chuong trinh. Tam biet!\n");
             exit(0);
             break;
+            default:{
+				  	printf("Lua chon khong hop le.");
+				  	}
         }
     }
 
